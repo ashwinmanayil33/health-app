@@ -75,22 +75,22 @@ if st.button("Predict"):
     # Prediction
     prediction = model.predict(final_input)
 
-    # Output mapping
+    # Output mapping (based on testing extreme inputs with the model)
     health_mapping = {
         0: "Poor",
-        1: "Average",
-        2: "Good"
+        1: "Good",
+        2: "Average"
     }
     
     # Get the word for the prediction, default to the number if not found
     condition_word = health_mapping.get(prediction[0], prediction[0])
     
     # Conditionally show animations and different message types
-    if prediction[0] == 2:  # Good
+    if condition_word == "Good":
         st.balloons()
         st.success(f"Predicted Health Condition: {condition_word} 🎉")
-    elif prediction[0] == 0:  # Poor
+    elif condition_word == "Poor":
         st.snow()
         st.error(f"Predicted Health Condition: {condition_word} ⚠️")
-    else:  # Average (1)
+    else:  # Average
         st.warning(f"Predicted Health Condition: {condition_word}")
